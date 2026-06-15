@@ -1,0 +1,21 @@
+# Build output
+build/
+
+# Clangd cache
+.cache/
+
+# IDE
+.vscode/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Compiled objects
+*.o
+*.obj
+*.elf
+*.hex
+*.bin
+*.map
+*.d

@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="dark light" />
+  <title>Motor Piano</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="brand">
+      <div class="brand__title">Motor Piano</div>
+      <div class="brand__sub">Web Serial</div>
+    </div>
+
+    <div class="header-actions">
+      <button id="themeToggle" class="btn btn--ghost" type="button" title="切换主题">主题</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="card" aria-label="连接">
+      <div class="card__title">串口连接</div>
+
+      <div class="grid grid--2">
+        <div class="field">
+          <label class="field__label" for="baud">波特率</label>
+          <input id="baud" class="field__input" type="number" value="115200" disabled />
+        </div>
+
+        <div class="field">
+          <label class="field__label" for="amp">力度 (0-255)</label>
+          <div class="range">
+            <input id="amp" type="range" min="0" max="255" value="6" />
+            <output id="ampOut">6</output>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="row row--wrap" style="margin-top: 10px;">
+        <button id="connect" class="btn btn--primary" type="button">连接串口</button>
+        <button id="disconnect" class="btn" type="button" disabled>断开</button>
+        <button id="panic" class="btn btn--danger" type="button" disabled>全部停止 (panic)</button>
+
+        <div class="status" id="status">未连接</div>
+      </div>
+
+      <div class="note">
+        <div class="note__title">键盘按键</div>
+        <div class="note__body">
+          <div>a s d f g h j / q w e r t y u / z x c v b n m</div>
+          <div class="note__muted">提示：窗口失焦会自动 panic，避免卡音。</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" aria-label="简谱播放">
+      <div class="card__title card__title--row">
+        <span>简谱播放</span>
+        <div class="card__title-actions">
+          <button id="seqPlay" class="btn btn--primary" type="button">播放简谱</button>
+          <button id="seqStop" class="btn" type="button" disabled>停止</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <label class="field__label" for="presetList">内置简谱</label>
+        <div id="presetList" class="preset-list" role="list"></div>
+        <div class="field__hint">点击即可载入到输入框。</div>
+      </div>
+
+      <div class="grid grid--2">
+        <div class="field">
+          <label class="field__label" for="beatMs">每拍时长 (ms)</label>
+          <input id="beatMs" class="field__input" type="number" min="60" max="2000" value="280" />
+          <div class="field__hint">建议 200-400ms；数字后加 - 可延长一拍。</div>
+        </div>
+        <div class="field">
+          <label class="field__label" for="gapMs">音符间隔 (ms)</label>
+          <input id="gapMs" class="field__input" type="number" min="0" max="500" value="30" />
+          <div class="field__hint">在连续音之间留空，避免粘连。</div>
+        </div>
+      </div>
+
+      <div class="field">
+        <label class="field__label" for="jianpuInput">简谱输入</label>
+        <textarea id="jianpuInput" class="field__textarea" rows="4" placeholder="1 2 3 4 5 6 7 1' | 7 6 5 4 3 2 1"></textarea>
+        <div class="field__hint">格式：1-7 中音；1. 低八度；1' 高八度；0 休止；- 延长一拍。用空格或 | 分隔。</div>
+      </div>
+
+      <div class="status status--inline" id="seqStatus">等待播放</div>
+    </section>
+
+    <section class="card" aria-label="钢琴">
+      <div class="card__title">钢琴键盘</div>
+      <div class="piano" id="piano" role="application" aria-label="Piano keys"></div>
+    </section>
+  </main>
+
+  <script src="app.js" type="module"></script>
+</body>
+</html>

@@ -1,5 +1,6 @@
 #include "spwm.h"
-#include "drv8313.h"
+// #include "drv8313.h"
+#include "mp6540.h"
 #include <math.h>
 
 #define TWO_PI       6.28318530718f
@@ -83,5 +84,6 @@ void SPWM_Update(void)
     float ub = 0.5f + m * (-0.5f * s_sin - SQRT3_DIV2 * s_cos);
     float uc = 0.5f + m * (-0.5f * s_sin + SQRT3_DIV2 * s_cos);
 
-    DRV8313_SetDutyABC(to_duty(ua), to_duty(ub), to_duty(uc));
+    // DRV8313_SetDutyABC(to_duty(ua), to_duty(ub), to_duty(uc));
+    MP6540_SetDutyABC(to_duty(ua), to_duty(ub), to_duty(uc));
 }

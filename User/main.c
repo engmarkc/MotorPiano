@@ -7,7 +7,8 @@
 #include "stm32f10x.h"
 #include "uart.h"
 #include "timer.h"
-#include "drv8313.h"
+// #include "drv8313.h"
+#include "mp6540.h"
 #include "spwm.h"
 #include "protocol.h"
 #include "music.h"
@@ -27,9 +28,10 @@ int main(void)
 {
     /* ---- 外设初始化 ---- */
     UART_Init();
-    DRV8313_Init(20000);                    /* TIM1 PWM 20 kHz        */
+    // DRV8313_Init(20000);                    /* TIM1 PWM 20 kHz          */
+    MP6540_Init(20000);                          /* MP6540                    */
     Timer_Init(100);                        /* TIM2 中断 100 µs → 10 kHz */
-    SPWM_Init(100, 0.0f, 0.0f);             /* SPWM 待机              */
+    SPWM_Init(100, 0.0f, 0.0f);             /* SPWM 待机                 */
 
     UART_Printf("Motor Piano ready.\r\n");
 

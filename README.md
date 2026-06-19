@@ -1,7 +1,7 @@
 # 🎹 Motor Piano — 用 BLDC 电机弹钢琴
 
 [网页弹钢琴](www.engmarkc.com/piano) www.engmarkc.com/piano
-> 基于 STM32F103 + DRV8313 的开环 SPWM 电机发声项目。通过精确控制无刷电机的电磁激励频率，使电机定子产生可听频段的振动，实现"电机弹钢琴"的效果。
+> 基于 STM32F103 + MP6540 的开环 SPWM 电机发声项目。通过精确控制无刷电机的电磁激励频率，使电机定子产生可听频段的振动，实现"电机弹钢琴"的效果。
 
 ---
 ### 为什么电机能发出声音？
@@ -64,7 +64,7 @@ Uc = 0.5 + 0.5 × m × sin(θ + 120°)    ← C 相
 | 组件   | 型号 / 规格                |
 | ---- | ---------------------- |
 | MCU  | STM32F103C8T6          |
-| 电机驱动 | DRV8313 三相半桥           |
+| 电机驱动 | MP6540 三相半桥 / DRV8313     |
 | 电机   | 任意 BLDC / 云台电机         |
 | 调试器  | ST-Link V2 / CMSIS-DAP |
 | 电源   | 5\~12V                 |
@@ -72,14 +72,34 @@ Uc = 0.5 + 0.5 × m × sin(θ + 120°)    ← C 相
 **接线：**
 
 ```
-STM32         DRV8313         电机
-PA8  ────────► INH_A  ────────► Phase A
-PA9  ────────► INH_B  ────────► Phase B
-PA10 ────────► INH_C  ────────► Phase C
+STM32         MP6540           电机
+PA8  ────────► INHC (PWM_C) ──► Phase C
+PA9  ────────► INHB (PWM_B) ──► Phase B
+PA10 ────────► INHA (PWM_A) ──► Phase A
+PB3  ────────► ENA
+PB4  ────────► ENB
+PB5  ────────► ENC
+PB9  ────────► nSLEEP
+PB8  ◄──────── nFAULT
 PA2  ────────► (UART TX)
 PA3  ◄──────── (UART RX)
 GND  ────────► GND
 ```
+
+### 硬件设计
+
+项目提供完整的硬件原理图与 PCB 设计文件，位于 `Hardware/` 目录下，使用**嘉立创 EDA**（专业版）打开及编辑。
+
+| 文件 | 说明 |
+| ---- | ---- |
+| `mp6540_2026-06-19.epro` | 嘉立创 EDA 工程文件，包含原理图与 PCB 布局 |
+| `SCH_Schematic9.png` | 原理图预览 |
+
+成品展示:
+
+![](https://www.engmarkc.com/picgo/2026/06/19/mmexport1781841618373.jpg)
+
+![](https://www.engmarkc.com/picgo/2026/06/19/mmexport1781841623677.mp4)
 
 ### 软件架构与文件说明
 
@@ -90,7 +110,7 @@ GND  ────────► GND
 │   │   ├── spwm.c / spwm.h        # 开环三相 SPWM 发生器（旋转矩阵递推）
 │   │   └── music.c / music.h      # 音符频率映射、发声控制、旋律播放
 │   └── Drivers/                    # 驱动层
-│       ├── drv8313.c / drv8313.h   # DRV8313 三相 PWM 驱动 (TIM1)
+│       ├── mp6540.c / mp6540.h     # MP6540 三相 PWM 驱动 (TIM1)
 │       ├── timer.c / timer.h       # TIM2 周期中断 (SPWM 更新时钟源)
 │       ├── delay.c / delay.h       # SysTick 阻塞延时
 │       ├── uart.c / uart.h         # USART2 底层收发
@@ -103,6 +123,9 @@ GND  ────────► GND
 │   └── stm32f10x.h
 ├── Core/                           # 启动文件 & 链接脚本
 ├── Libraries/                      # CMSIS & StdPeriph 库（不修改）
+├── Hardware/                      # 硬件原理图 & PCB
+│   ├── mp6540_2026-06-19.epro     # 嘉立创 EDA 工程文件
+│   └── SCH_Schematic9.png         # 原理图预览
 ├── Tools/                          # OpenOCD 配置 & SVD
 ├── WebSerial/                      # 浏览器 Web Serial 控制界面
 ├── CMakeLists.txt                  # CMake 构建脚本
@@ -113,7 +136,7 @@ GND  ────────► GND
 
 | 模块         | 层级  | 职责                     |
 | ---------- | --- | ---------------------- |
-| `drv8313`  | 驱动  | 初始化 TIM1 PWM，设置占空比     |
+| `mp6540`   | 驱动  | 初始化 TIM1 PWM，设置占空比，使能控制 |
 | `timer`    | 驱动  | 初始化 TIM2 周期中断          |
 | `delay`    | 驱动  | SysTick 阻塞延时           |
 | `uart`     | 驱动  | USART2 收发，含 USART2 ISR |
@@ -159,3 +182,6 @@ GND  ────────► GND
 2. 点击“连接设备”，选择 STM32 串口设备。
 3. 选择音符和力度后，点击“发声”或“停止”。
 4. 页面会生成符合串口协议的 6 字节命令帧并通过 Web Serial 发送。
+
+演示视频:
+![](https://www.engmarkc.com/picgo/2026/06/16/MotorPiano_video.mp4)

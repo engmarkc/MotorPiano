@@ -99,7 +99,9 @@ GND  ────────► GND
 
 ![](https://www.engmarkc.com/picgo/2026/06/19/mmexport1781841618373.jpg)
 
-![](https://www.engmarkc.com/picgo/2026/06/19/mmexport1781841623677.mp4)
+<video controls width="100%" style="max-width: 720px; border-radius: 8px;">
+  <source src="https://www.engmarkc.com/picgo/2026/06/19/mmexport1781841623677.mp4" type="video/mp4">
+</video>
 
 ### 软件架构与文件说明
 
@@ -184,4 +186,6 @@ GND  ────────► GND
 4. 页面会生成符合串口协议的 6 字节命令帧并通过 Web Serial 发送。
 
 演示视频:
-![](https://www.engmarkc.com/picgo/2026/06/16/MotorPiano_video.mp4)
+<video controls width="100%" style="max-width: 720px; border-radius: 8px;">
+  <source src="https://www.engmarkc.com/picgo/2026/06/16/MotorPiano_video.mp4" type="video/mp4">
+</video>
